@@ -123,7 +123,6 @@ export function LandingTestimonialsAndNews({
           {/* Top-Left Editorial Header */}
           <div className="space-y-1.5">
             <div className="inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-widest text-slate-600 dark:text-muted-foreground">
-              <span className="inline-flex h-2.5 w-2.5 rounded-full bg-[#4F6BFF]" />
               TESTIMONI
             </div>
             <h2 className="text-2xl font-extrabold tracking-tight text-slate-900 dark:text-foreground sm:text-4xl leading-[1.15]">
@@ -277,7 +276,6 @@ export function LandingTestimonialsAndNews({
         <div className="mx-auto max-w-6xl space-y-10 px-4 sm:px-6">
           <div className="text-center space-y-2">
             <div className="inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-widest text-slate-600 dark:text-muted-foreground">
-              <span className="inline-flex h-2.5 w-2.5 rounded-full bg-[#4F6BFF]" />
               ARTIKEL &amp; BLOG
             </div>
             <h2 className="text-2xl font-extrabold tracking-tight text-slate-900 dark:text-foreground sm:text-4xl leading-[1.15]">

@@ -18,6 +18,7 @@ import {
   DialogHeader,
   DialogTitle,
 } from "@/components/ui/dialog";
+import { EditorialHeading, SectionEyebrow } from "@/src/components/ui-kit/ScholarifyKit";
 
 export interface DigitalProduct {
   id: string;
@@ -97,13 +98,15 @@ export function LandingDigitalProducts({
   return (
     <section id={sectionId} className="bg-background py-16 sm:py-20">
       <div className="mx-auto max-w-6xl space-y-8 px-4 sm:px-6">
-        {/* Centered Soft Banner Header (ala referensi) */}
-        <div className="rounded-3xl bg-[#F0F6FF] dark:bg-muted/40 px-6 py-10 sm:py-12 text-center space-y-2.5 border border-blue-100/80 dark:border-border">
-          <h2 className="text-2xl font-extrabold tracking-tight text-slate-900 dark:text-foreground sm:text-4xl">
-            Jelajahi Produk{" "}
-            <span className="text-[#2563EB] dark:text-[#60A5FA]">Scholarify</span>
-          </h2>
-          <p className="mx-auto max-w-xl text-xs sm:text-sm text-slate-500 dark:text-muted-foreground">
+        {/* Centered Editorial Header matching other sections */}
+        <div className="text-center space-y-2">
+          <SectionEyebrow label="MODUL, E-BOOK &amp; KELAS" />
+          <EditorialHeading
+            line1="Jelajahi Produk"
+            line2Prefix="Belajar"
+            highlight="Scholarify"
+          />
+          <p className="mx-auto max-w-xl pt-1 text-xs sm:text-sm text-slate-500 dark:text-muted-foreground">
             Pilihan e-book, modul pembahasan, kelas privat, dan kelas UTBK online terarah
             untuk membantumu menembus PTN impian.
           </p>

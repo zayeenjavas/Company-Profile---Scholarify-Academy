@@ -56,7 +56,6 @@ export function LandingContactFooter() {
           <div className="space-y-6 lg:col-span-7">
             <div className="space-y-2">
               <div className="inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-widest text-[#5B6CFF]">
-                <span className="inline-flex h-2.5 w-2.5 rounded-full bg-[#5B6CFF]" />
                 HUBUNGI KAMI
               </div>
               <h2 className="text-2xl font-extrabold tracking-tight text-slate-900 dark:text-foreground sm:text-4xl leading-[1.15]">

@@ -26,7 +26,6 @@ export const SCHOLARIFY_TOKENS = {
 
 export function SectionEyebrow({
   label,
-  dotClassName = "bg-[#5B6CFF]",
   textClassName = "text-slate-600 dark:text-muted-foreground",
 }: {
   label: string;
@@ -37,7 +36,6 @@ export function SectionEyebrow({
     <div
       className={`inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-widest ${textClassName}`}
     >
-      <span className={`inline-flex h-2.5 w-2.5 rounded-full ${dotClassName}`} />
       {label}
     </div>
   );

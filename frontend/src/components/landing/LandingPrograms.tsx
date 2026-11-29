@@ -62,7 +62,6 @@ export function LandingPrograms() {
         <div className="space-y-7 lg:col-span-6">
           <div className="space-y-2">
             <div className="inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-widest text-white/85">
-              <span className="inline-flex h-2.5 w-2.5 rounded-full bg-amber-400" />
               PROGRAM UNGGULAN
             </div>
             <h2 className="text-2xl font-extrabold tracking-tight sm:text-4xl leading-[1.15]">

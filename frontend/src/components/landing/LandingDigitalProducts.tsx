@@ -54,10 +54,10 @@ function formatRupiah(amount: number): string {
 
 function getProductCover(product: DigitalProduct): string {
   if (product.imageUrl) return product.imageUrl;
-  if (product.category === "Kelas Online") return "/images/program-intensif.jpg";
-  if (product.category === "Kelas Privat") return "/images/program-konsultasi.jpg";
-  if (product.category === "E-Book") return "/images/program-tryout.jpg";
-  return "/images/program-regular.jpg";
+  if (product.category === "Kelas Online") return "/images/products/kelas-utbk.jpg";
+  if (product.category === "Kelas Privat") return "/images/products/private-smp-sma.jpg";
+  if (product.category === "E-Book") return "/images/products/ebook-ptn.jpg";
+  return "/images/products/modul-matematika.jpg";
 }
 
 function buildWhatsappUrl(product: DigitalProduct): string {

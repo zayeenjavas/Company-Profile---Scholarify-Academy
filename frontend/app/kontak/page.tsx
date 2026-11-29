@@ -1,6 +1,5 @@
 "use client";
 
-import { LandingContactFooter } from "@/src/components/landing/LandingContactFooter";
 import {
   EditorialHeading,
   PageShell,
@@ -25,7 +24,7 @@ const FAQS = [
 
 export default function KontakPage() {
   return (
-    <PageShell hideContactSection>
+    <PageShell>
       <SubpageHero
         eyebrow="HUBUNGI KAMI"
         titleLine1="Butuh Bantuan atau"
@@ -53,8 +52,6 @@ export default function KontakPage() {
           </div>
         </div>
       </section>
-
-      <LandingContactFooter />
     </PageShell>
   );
 }

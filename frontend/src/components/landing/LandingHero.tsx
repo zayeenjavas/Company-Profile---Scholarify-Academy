@@ -22,28 +22,11 @@ export function LandingHero({
         id="beranda"
         className="relative flex min-h-screen min-h-[100dvh] flex-col justify-between overflow-hidden bg-gradient-to-b from-[#DCEBFF] via-[#EEF5FF] to-[#FFFDF8] dark:bg-none dark:bg-[#061124] pt-8 lg:pt-24 text-[#0B1B3B] dark:text-white transition-colors duration-500"
       >
-      {/* Daylight Animated Sky & Sunbeams (Light Mode Only) */}
+      {/* Daylight Sky SVG (Light Mode Only) */}
       <div
         aria-hidden
         className="pointer-events-none absolute inset-0 overflow-hidden block dark:hidden"
       >
-        {/* Warm Morning Sun Glow */}
-        <div
-          className="absolute -top-24 right-[8%] h-[420px] w-[420px] rounded-full opacity-80 blur-3xl animate-pulse"
-          style={{
-            background:
-              "radial-gradient(circle, rgba(255,214,138,0.65) 0%, rgba(255,237,194,0.28) 45%, transparent 75%)",
-            animationDuration: "7s",
-          }}
-        />
-        {/* Soft Sky Blue Ambient Orb */}
-        <div
-          className="absolute bottom-[-10%] -left-24 h-[460px] w-[460px] rounded-full opacity-75 blur-3xl"
-          style={{
-            background:
-              "radial-gradient(circle, rgba(147,197,253,0.55) 0%, rgba(191,219,254,0.2) 50%, transparent 75%)",
-          }}
-        />
         {/* Drifting Daylight Clouds SVG */}
         <svg
           className="absolute inset-0 h-full w-full opacity-70"
@@ -113,7 +96,7 @@ export function LandingHero({
                 Premium Aktif
               </Badge>
               <span className="font-medium text-[#0B1B3B] dark:text-white">
-                Halo, <strong>{user.name}</strong>! Seluruh paket TryOut &amp; pembahasan terbuka untukmu.
+                Halo, <strong>{user.name}</strong> — seluruh paket TryOut &amp; pembahasan terbuka untukmu.
               </span>
             </div>
             <Link href="/tryout">
@@ -149,7 +132,7 @@ export function LandingHero({
           <button
             type="button"
             onClick={() => router.push("/tryout")}
-            className="min-h-[48px] rounded-full border border-[#0B1B3B]/15 bg-[#0B1B3B] px-8 py-3 text-sm font-semibold text-white shadow-lg transition-all hover:bg-[#173063] hover:scale-[1.02] dark:border-white/35 dark:bg-white/15 dark:backdrop-blur-md dark:hover:bg-white/25 cursor-pointer"
+            className="min-h-[48px] rounded-full border border-[#0B1B3B]/15 bg-[#0B1B3B] px-8 py-3 text-sm font-semibold text-white shadow-sm transition-colors hover:bg-[#173063] dark:border-white/35 dark:bg-white/15 dark:backdrop-blur-md dark:hover:bg-white/25 cursor-pointer"
           >
             {isSubscribed ? "Buka Ruang Tryout" : "Mulai Tryout"}
           </button>

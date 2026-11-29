@@ -63,10 +63,10 @@ export function LandingPackages({
       <div className="mx-auto max-w-6xl space-y-10 px-4 sm:px-6">
         {/* Centered Editorial Header (ala referensi) */}
         <div className="text-center space-y-2">
-          <div className="inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-widest text-slate-600 dark:text-muted-foreground">
+          <div className="inline-flex items-center gap-1.5 text-xs font-semibold tracking-wide text-slate-600 dark:text-muted-foreground">
             PAKET TRYOUT
           </div>
-          <h2 className="text-2xl font-extrabold tracking-tight text-slate-900 dark:text-foreground sm:text-4xl leading-[1.15]">
+          <h2 className="text-2xl font-semibold tracking-tight text-slate-900 dark:text-foreground sm:text-4xl leading-[1.15]">
             Lebih Dari Sekadar Latihan:
             <span className="block">
               Simulasi Menuju{" "}
@@ -132,7 +132,7 @@ export function LandingPackages({
                       key={pkg.id}
                       className="basis-full sm:basis-1/2 lg:basis-1/3"
                     >
-                      <div className="group flex h-full flex-col justify-between rounded-2xl border border-slate-200/80 dark:border-border bg-white dark:bg-card p-3.5 shadow-[0_8px_28px_rgba(15,23,42,0.05)] transition-shadow hover:shadow-[0_14px_34px_rgba(79,107,255,0.12)]">
+                      <div className="group flex h-full flex-col justify-between rounded-2xl border border-slate-200/80 dark:border-border bg-white dark:bg-card p-3.5 shadow-sm transition-shadow hover:shadow-md">
                         <div>
                           {/* Animated TryOut Cover */}
                           <div className="overflow-hidden rounded-xl">

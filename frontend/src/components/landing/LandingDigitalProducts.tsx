@@ -153,7 +153,7 @@ export function LandingDigitalProducts({
               return (
                 <article
                   key={product.id}
-                  className="group flex h-full flex-col justify-between rounded-2xl border border-slate-200/90 dark:border-border bg-white dark:bg-card p-3.5 shadow-[0_2px_12px_rgba(15,23,42,0.04)] transition-all hover:shadow-[0_10px_28px_rgba(37,99,235,0.10)]"
+                  className="group flex h-full flex-col justify-between rounded-2xl border border-slate-200/90 dark:border-border bg-white dark:bg-card p-3.5 shadow-sm transition-shadow hover:shadow-md"
                 >
                   <div>
                     {/* 16:10 Thumbnail + Top-left Floating Badge */}
@@ -161,7 +161,7 @@ export function LandingDigitalProducts({
                       <img
                         src={cover}
                         alt={product.title}
-                        className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-[1.03]"
+                        className="h-full w-full object-cover"
                       />
                       <span className="absolute left-2.5 top-2.5 rounded-md bg-white/95 dark:bg-slate-900/90 px-2.5 py-1 text-[11px] font-semibold text-slate-700 dark:text-slate-200 shadow-xs backdrop-blur-xs">
                         {badgeText}
@@ -174,12 +174,12 @@ export function LandingDigitalProducts({
                         <h3 className="line-clamp-1 text-base font-bold text-slate-900 dark:text-foreground">
                           {product.title}
                         </h3>
-                        <p className="mt-0.5 text-[11px] font-semibold uppercase tracking-wide text-slate-400 dark:text-muted-foreground">
+                        <p className="mt-0.5 text-[11px] font-medium text-slate-500 dark:text-muted-foreground">
                           Scholarify · {product.platform === "loket" ? "Loket.com" : "Lynk.id"}
                         </p>
                       </div>
                       <div className="shrink-0 text-right tabular-nums">
-                        <div className="text-base font-extrabold text-[#2563EB] dark:text-[#60A5FA]">
+                        <div className="text-base font-semibold text-[#2563EB] dark:text-[#60A5FA]">
                           {formatRupiah(product.price)}
                         </div>
                         {product.originalPrice && (

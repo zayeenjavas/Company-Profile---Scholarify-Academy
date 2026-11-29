@@ -43,7 +43,7 @@ export function LandingAbout() {
               />
             </div>
 
-            <div className="rounded-2xl border border-slate-200/80 dark:border-border bg-white dark:bg-card p-4 text-center shadow-[0_8px_24px_rgba(15,23,42,0.06)]">
+            <div className="rounded-2xl border border-slate-200/80 dark:border-border bg-white dark:bg-card p-4 text-center shadow-sm">
               <p className="text-2xl font-extrabold text-slate-900 dark:text-foreground tabular-nums">
                 140+
               </p>
@@ -82,10 +82,10 @@ export function LandingAbout() {
         {/* Kanan: Editorial Story, Misi & Visi Terbuka (ala referensi) */}
         <div className="space-y-5 lg:col-span-7">
           <div className="space-y-2">
-            <div className="inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-widest text-slate-600 dark:text-muted-foreground">
+            <div className="inline-flex items-center gap-1.5 text-xs font-semibold tracking-wide text-slate-600 dark:text-muted-foreground">
               TENTANG KAMI
             </div>
-            <h2 className="text-2xl font-extrabold tracking-tight text-slate-900 dark:text-foreground sm:text-4xl leading-[1.15]">
+            <h2 className="text-2xl font-semibold tracking-tight text-slate-900 dark:text-foreground sm:text-4xl leading-[1.15]">
               Dibangun Dari Nilai,
               <span className="block">
                 Digerakkan{" "}

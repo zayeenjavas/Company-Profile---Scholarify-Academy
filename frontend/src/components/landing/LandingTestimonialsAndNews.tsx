@@ -122,10 +122,10 @@ export function LandingTestimonialsAndNews({
         <div className="relative z-10 mx-auto max-w-6xl px-4 sm:px-6 space-y-10">
           {/* Top-Left Editorial Header */}
           <div className="space-y-1.5">
-            <div className="inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-widest text-slate-600 dark:text-muted-foreground">
+            <div className="inline-flex items-center gap-1.5 text-xs font-semibold tracking-wide text-slate-600 dark:text-muted-foreground">
               TESTIMONI
             </div>
-            <h2 className="text-2xl font-extrabold tracking-tight text-slate-900 dark:text-foreground sm:text-4xl leading-[1.15]">
+            <h2 className="text-2xl font-semibold tracking-tight text-slate-900 dark:text-foreground sm:text-4xl leading-[1.15]">
               Cerita Sukses
               <span className="block">
                 dari{" "}
@@ -275,10 +275,10 @@ export function LandingTestimonialsAndNews({
       <section id="berita" className="bg-background py-16 sm:py-20">
         <div className="mx-auto max-w-6xl space-y-10 px-4 sm:px-6">
           <div className="text-center space-y-2">
-            <div className="inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-widest text-slate-600 dark:text-muted-foreground">
+            <div className="inline-flex items-center gap-1.5 text-xs font-semibold tracking-wide text-slate-600 dark:text-muted-foreground">
               ARTIKEL &amp; BLOG
             </div>
-            <h2 className="text-2xl font-extrabold tracking-tight text-slate-900 dark:text-foreground sm:text-4xl leading-[1.15]">
+            <h2 className="text-2xl font-semibold tracking-tight text-slate-900 dark:text-foreground sm:text-4xl leading-[1.15]">
               Wawasan &amp; Strategi
               <span className="block">
                 Terbaru{" "}

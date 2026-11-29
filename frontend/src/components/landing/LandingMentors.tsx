@@ -180,10 +180,10 @@ export function LandingMentors({ mentors }: { mentors: SanityMentor[] }) {
         {/* Header + Filter Pill (Tanpa Button Geser) */}
         <div className="flex flex-wrap items-end justify-between gap-4">
           <div className="space-y-1.5">
-            <div className="inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-widest text-slate-600 dark:text-muted-foreground">
+            <div className="inline-flex items-center gap-1.5 text-xs font-semibold tracking-wide text-slate-600 dark:text-muted-foreground">
               TIM KAMI
             </div>
-            <h2 className="text-2xl font-extrabold tracking-tight text-slate-900 dark:text-foreground sm:text-4xl leading-[1.15]">
+            <h2 className="text-2xl font-semibold tracking-tight text-slate-900 dark:text-foreground sm:text-4xl leading-[1.15]">
               Kenali Tim Pengajar
               <span className="block">
                 Berdedikasi,{" "}
@@ -270,7 +270,7 @@ export function LandingMentors({ mentors }: { mentors: SanityMentor[] }) {
                   }`}
                 >
                   <div
-                    className="group flex h-full flex-col overflow-hidden rounded-2xl border border-slate-200/80 dark:border-border bg-white dark:bg-card p-1.5 shadow-[0_8px_28px_rgba(15,23,42,0.06)] transition-shadow hover:shadow-[0_14px_34px_rgba(79,107,255,0.14)]"
+                    className="group flex h-full flex-col overflow-hidden rounded-2xl border border-slate-200/80 dark:border-border bg-white dark:bg-card p-1.5 shadow-sm transition-shadow hover:shadow-md"
                   >
                     <div
                       className={`relative aspect-[4/4.1] w-full overflow-hidden rounded-xl flex items-center justify-center ${
@@ -289,7 +289,7 @@ export function LandingMentors({ mentors }: { mentors: SanityMentor[] }) {
                           <img
                             src={src}
                             alt={m.nama}
-                            className="h-full w-full object-cover object-top transition-transform duration-300 group-hover:scale-[1.03]"
+                            className="h-full w-full object-cover object-top"
                           />
                         ) : (
                           <>
@@ -302,7 +302,7 @@ export function LandingMentors({ mentors }: { mentors: SanityMentor[] }) {
                             <img
                               src={src}
                               alt={m.nama}
-                              className="relative z-10 h-full w-full object-contain object-center transition-transform duration-300 group-hover:scale-[1.03] brightness-105 contrast-105"
+                              className="relative z-10 h-full w-full object-contain object-center"
                             />
                           </>
                         )

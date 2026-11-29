@@ -61,10 +61,10 @@ export function LandingPrograms() {
         {/* Kiri: Header Editorial + Daftar Program */}
         <div className="space-y-7 lg:col-span-6">
           <div className="space-y-2">
-            <div className="inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-widest text-white/85">
+            <div className="inline-flex items-center gap-1.5 text-xs font-semibold tracking-wide text-white/85">
               PROGRAM UNGGULAN
             </div>
-            <h2 className="text-2xl font-extrabold tracking-tight sm:text-4xl leading-[1.15]">
+            <h2 className="text-2xl font-semibold tracking-tight sm:text-4xl leading-[1.15]">
               Pilih Program Belajar
               <span className="block">
                 Sesuai Target{" "}

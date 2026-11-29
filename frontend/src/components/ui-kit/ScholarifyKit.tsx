@@ -34,7 +34,7 @@ export function SectionEyebrow({
 }) {
   return (
     <div
-      className={`inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-widest ${textClassName}`}
+      className={`inline-flex items-center gap-1.5 text-xs font-semibold tracking-wide ${textClassName}`}
     >
       {label}
     </div>
@@ -60,7 +60,7 @@ export function EditorialHeading({
 }) {
   return (
     <Tag
-      className={`text-2xl font-extrabold tracking-tight sm:text-4xl leading-[1.15] ${className}`}
+      className={`text-2xl font-semibold tracking-tight sm:text-4xl leading-[1.15] ${className}`}
     >
       {line1}
       <span className="block">

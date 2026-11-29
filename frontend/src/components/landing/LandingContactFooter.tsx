@@ -43,7 +43,7 @@ export function LandingContactFooter() {
         <div className="mx-auto grid max-w-6xl grid-cols-1 items-center gap-10 px-4 sm:px-6 lg:grid-cols-12">
           {/* Kiri: Model Scholarify Siap Membantu */}
           <div className="lg:col-span-5">
-            <div className="relative flex h-[360px] sm:h-[420px] w-full items-end justify-center overflow-hidden rounded-2xl bg-gradient-to-br from-[#EBEFFE] via-[#DCE5FF] to-[#C7D2FE] dark:from-[#131C3A] dark:via-[#19254D] dark:to-[#1E2E63] pt-6 px-4 shadow-md">
+            <div className="relative flex h-[360px] sm:h-[420px] w-full items-end justify-center overflow-hidden rounded-2xl bg-[#EBEFFE] dark:bg-muted/60 pt-6 px-4 shadow-sm">
               <img
                 src="/images/ig-models/model-pointing.webp"
                 alt="Konsultasi & Belajar Scholarify"
@@ -55,10 +55,10 @@ export function LandingContactFooter() {
           {/* Kanan: Open Editorial Contact Form (tanpa kotak Card kaku, ala referensi) */}
           <div className="space-y-6 lg:col-span-7">
             <div className="space-y-2">
-              <div className="inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-widest text-[#5B6CFF]">
+              <div className="inline-flex items-center gap-1.5 text-xs font-semibold tracking-wide text-[#5B6CFF]">
                 HUBUNGI KAMI
               </div>
-              <h2 className="text-2xl font-extrabold tracking-tight text-slate-900 dark:text-foreground sm:text-4xl leading-[1.15]">
+              <h2 className="text-2xl font-semibold tracking-tight text-slate-900 dark:text-foreground sm:text-4xl leading-[1.15]">
                 Kami Siap Membantu &amp;
                 <span className="block">Mendengarkan Pertanyaanmu</span>
               </h2>
@@ -67,7 +67,7 @@ export function LandingContactFooter() {
             {sent ? (
               <div className="space-y-3 rounded-2xl border border-emerald-500/40 bg-emerald-500/10 p-5 text-sm text-emerald-700 dark:text-emerald-300">
                 <p>
-                  Terima kasih, <strong>{name}</strong>! Pesanmu sudah tersimpan di Inbox Admin Scholarify dan akan segera kami tindak lanjuti.
+                  Terima kasih, <strong>{name}</strong>. Pesanmu sudah tersimpan di Inbox Admin Scholarify dan akan segera kami tindak lanjuti.
                 </p>
                 <div className="flex flex-wrap gap-2">
                   <a

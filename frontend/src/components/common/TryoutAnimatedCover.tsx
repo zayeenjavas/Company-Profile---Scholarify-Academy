@@ -27,7 +27,7 @@ export function TryoutAnimatedCover({
       <img
         src={src}
         alt={`Simulasi ${chip}`}
-        className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-[1.03]"
+        className="h-full w-full object-cover"
       />
       <span className="absolute left-2.5 top-2.5 rounded-md bg-white/95 dark:bg-slate-900/90 px-2.5 py-1 text-[11px] font-semibold text-slate-700 dark:text-slate-200 shadow-xs backdrop-blur-xs">
         {tier === "FREE" ? "Gratis" : chip}

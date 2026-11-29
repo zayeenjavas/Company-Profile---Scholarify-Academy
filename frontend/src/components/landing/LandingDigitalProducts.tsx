@@ -6,11 +6,8 @@ import {
   Calendar,
   CheckCircle2,
   ExternalLink,
-  FileText,
-  GraduationCap,
+  Layers,
   MessageCircle,
-  Sparkles,
-  Users,
 } from "lucide-react";
 import rawProducts from "@/src/data/digital-products.json";
 import { Button } from "@/components/ui/button";
@@ -21,7 +18,6 @@ import {
   DialogHeader,
   DialogTitle,
 } from "@/components/ui/dialog";
-import { EditorialHeading, SectionEyebrow } from "@/src/components/ui-kit/ScholarifyKit";
 
 export interface DigitalProduct {
   id: string;
@@ -39,25 +35,29 @@ export interface DigitalProduct {
   whatsappNumber: string;
   description: string;
   highlights: string[];
+  imageUrl?: string;
 }
 
 const DIGITAL_PRODUCTS = rawProducts as DigitalProduct[];
 
-const FILTER_TABS = [
-  { id: "all", label: "Semua Produk" },
-  { id: "modul", label: "E-Book & Modul" },
-  { id: "kelas", label: "Kelas Online & Privat" },
+const FILTER_CATEGORIES = [
+  "Semua Produk",
+  "E-Book",
+  "Modul",
+  "Kelas Online",
+  "Kelas Privat",
 ] as const;
 
 function formatRupiah(amount: number): string {
   return `Rp ${new Intl.NumberFormat("id-ID").format(amount)}`;
 }
 
-function getProductIcon(product: DigitalProduct) {
-  if (product.category === "E-Book") return BookOpen;
-  if (product.category === "Modul") return FileText;
-  if (product.category === "Kelas Online") return GraduationCap;
-  return Users;
+function getProductCover(product: DigitalProduct): string {
+  if (product.imageUrl) return product.imageUrl;
+  if (product.category === "Kelas Online") return "/images/program-intensif.jpg";
+  if (product.category === "Kelas Privat") return "/images/program-konsultasi.jpg";
+  if (product.category === "E-Book") return "/images/program-tryout.jpg";
+  return "/images/program-regular.jpg";
 }
 
 function buildWhatsappUrl(product: DigitalProduct): string {
@@ -74,7 +74,7 @@ export function LandingDigitalProducts({
   searchQuery?: string;
   sectionId?: string;
 }) {
-  const [activeGroup, setActiveGroup] = useState<"all" | "modul" | "kelas">("all");
+  const [activeCategory, setActiveCategory] = useState<string>("Semua Produk");
   const [selectedProduct, setSelectedProduct] = useState<DigitalProduct | null>(null);
 
   const sourceProducts = products && products.length > 0 ? products : DIGITAL_PRODUCTS;
@@ -82,7 +82,9 @@ export function LandingDigitalProducts({
   const filteredProducts = useMemo(() => {
     const query = searchQuery.trim().toLowerCase();
     return sourceProducts.filter((item) => {
-      if (activeGroup !== "all" && item.group !== activeGroup) return false;
+      if (activeCategory !== "Semua Produk" && item.category !== activeCategory) {
+        return false;
+      }
       if (!query) return true;
       return (
         item.title.toLowerCase().includes(query) ||
@@ -90,156 +92,124 @@ export function LandingDigitalProducts({
         item.description.toLowerCase().includes(query)
       );
     });
-  }, [activeGroup, searchQuery, sourceProducts]);
+  }, [activeCategory, searchQuery, sourceProducts]);
 
   return (
     <section id={sectionId} className="bg-background py-16 sm:py-20">
-      <div className="mx-auto max-w-6xl space-y-10 px-4 sm:px-6">
-        <div className="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
-          <div className="space-y-2">
-            <SectionEyebrow label="MODUL, E-BOOK & KELAS" />
-            <EditorialHeading
-              line1="Belajar Lebih Terarah dengan"
-              line2Prefix="Materi &"
-              highlight="Kelas Resmi"
-            />
-            <p className="max-w-xl pt-1 text-xs sm:text-sm text-muted-foreground">
-              Lengkapi persiapan UTBK-SNBT dan materi sekolahmu lewat e-book, modul pembahasan,
-              kelas privat, hingga Kelas UTBK Online PK · PM · PU.
-            </p>
-          </div>
-
-          <div
-            role="tablist"
-            aria-label="Filter kategori produk"
-            className="inline-flex flex-wrap gap-2 rounded-full border border-slate-200/80 dark:border-border bg-slate-50 dark:bg-muted/40 p-1.5 self-start md:self-auto"
-          >
-            {FILTER_TABS.map((tab) => {
-              const active = activeGroup === tab.id;
-              return (
-                <button
-                  key={tab.id}
-                  type="button"
-                  role="tab"
-                  aria-selected={active}
-                  onClick={() => setActiveGroup(tab.id)}
-                  className={`rounded-full px-4 py-1.5 text-xs font-semibold transition-colors ${
-                    active
-                      ? "bg-[#5B6CFF] text-white shadow-sm"
-                      : "text-slate-600 dark:text-muted-foreground hover:text-slate-900 dark:hover:text-foreground"
-                  }`}
-                >
-                  {tab.label}
-                </button>
-              );
-            })}
-          </div>
+      <div className="mx-auto max-w-6xl space-y-8 px-4 sm:px-6">
+        {/* Centered Soft Banner Header (ala referensi) */}
+        <div className="rounded-3xl bg-[#F0F6FF] dark:bg-muted/40 px-6 py-10 sm:py-12 text-center space-y-2.5 border border-blue-100/80 dark:border-border">
+          <h2 className="text-2xl font-extrabold tracking-tight text-slate-900 dark:text-foreground sm:text-4xl">
+            Jelajahi Produk{" "}
+            <span className="text-[#2563EB] dark:text-[#60A5FA]">Scholarify</span>
+          </h2>
+          <p className="mx-auto max-w-xl text-xs sm:text-sm text-slate-500 dark:text-muted-foreground">
+            Pilihan e-book, modul pembahasan, kelas privat, dan kelas UTBK online terarah
+            untuk membantumu menembus PTN impian.
+          </p>
         </div>
 
+        {/* Centered Category Filter Pills */}
+        <div
+          role="tablist"
+          aria-label="Filter kategori produk"
+          className="flex flex-wrap items-center justify-center gap-2.5"
+        >
+          {FILTER_CATEGORIES.map((category) => {
+            const active = activeCategory === category;
+            return (
+              <button
+                key={category}
+                type="button"
+                role="tab"
+                aria-selected={active}
+                onClick={() => setActiveCategory(category)}
+                className={`rounded-lg px-4 py-2 text-xs font-semibold transition-colors ${
+                  active
+                    ? "bg-[#2563EB] text-white shadow-sm"
+                    : "bg-slate-100 dark:bg-muted text-slate-600 dark:text-muted-foreground hover:bg-slate-200 dark:hover:bg-muted/80 hover:text-slate-900 dark:hover:text-foreground"
+                }`}
+              >
+                {category}
+              </button>
+            );
+          })}
+        </div>
+
+        {/* 3-Column Clean Product Grid */}
         {filteredProducts.length === 0 ? (
           <div className="rounded-2xl border border-dashed border-slate-300 dark:border-border p-10 text-center text-sm text-muted-foreground">
-            Tidak ada modul, e-book, atau kelas yang cocok dengan pencarian &ldquo;{searchQuery}&rdquo;.
+            Tidak ada produk yang cocok dengan filter atau pencarian saat ini.
           </div>
         ) : (
-          <div className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
+          <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
             {filteredProducts.map((product) => {
-              const Icon = getProductIcon(product);
-              const isFeatured = product.id === "kelas-utbk-pk-pm-pu";
+              const cover = getProductCover(product);
+              const badgeText = product.badge || product.category;
 
               return (
                 <article
                   key={product.id}
-                  className={`flex h-full flex-col justify-between rounded-2xl border bg-white dark:bg-card p-6 transition-shadow hover:shadow-[0_14px_34px_rgba(79,107,255,0.12)] ${
-                    isFeatured
-                      ? "border-[#5B6CFF]/60 ring-1 ring-[#5B6CFF]/20 shadow-[0_10px_30px_rgba(91,108,255,0.10)]"
-                      : "border-slate-200/80 dark:border-border shadow-[0_8px_24px_rgba(15,23,42,0.04)]"
-                  }`}
+                  className="group flex h-full flex-col justify-between rounded-2xl border border-slate-200/90 dark:border-border bg-white dark:bg-card p-3.5 shadow-[0_2px_12px_rgba(15,23,42,0.04)] transition-all hover:shadow-[0_10px_28px_rgba(37,99,235,0.10)]"
                 >
-                  <div className="space-y-4">
-                    <div className="flex items-start justify-between gap-3">
-                      <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-[#EBEFFE] dark:bg-primary/15 text-[#5B6CFF]">
-                        <Icon className="size-5" />
+                  <div>
+                    {/* 16:10 Thumbnail + Top-left Floating Badge */}
+                    <div className="relative aspect-[16/10] w-full overflow-hidden rounded-xl bg-slate-100 dark:bg-muted">
+                      <img
+                        src={cover}
+                        alt={product.title}
+                        className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-[1.03]"
+                      />
+                      <span className="absolute left-2.5 top-2.5 rounded-md bg-white/95 dark:bg-slate-900/90 px-2.5 py-1 text-[11px] font-semibold text-slate-700 dark:text-slate-200 shadow-xs backdrop-blur-xs">
+                        {badgeText}
+                      </span>
+                    </div>
+
+                    {/* Title + Platform Subtitle & Price */}
+                    <div className="mt-3.5 flex items-start justify-between gap-3">
+                      <div className="min-w-0">
+                        <h3 className="line-clamp-1 text-base font-bold text-slate-900 dark:text-foreground">
+                          {product.title}
+                        </h3>
+                        <p className="mt-0.5 text-[11px] font-semibold uppercase tracking-wide text-slate-400 dark:text-muted-foreground">
+                          Scholarify · {product.platform === "loket" ? "Loket.com" : "Lynk.id"}
+                        </p>
                       </div>
-                      <div className="flex flex-wrap justify-end gap-1.5">
-                        <span className="rounded-full border border-slate-200 dark:border-border bg-slate-50 dark:bg-muted px-2.5 py-0.5 text-[11px] font-semibold text-slate-700 dark:text-foreground">
-                          {product.category}
-                        </span>
-                        {product.badge && (
-                          <span className="inline-flex items-center gap-1 rounded-full bg-[#FF6B4A]/10 px-2.5 py-0.5 text-[11px] font-semibold text-[#FF6B4A]">
-                            {isFeatured && <Sparkles className="size-3" />}
-                            {product.badge}
-                          </span>
+                      <div className="shrink-0 text-right tabular-nums">
+                        <div className="text-base font-extrabold text-[#2563EB] dark:text-[#60A5FA]">
+                          {formatRupiah(product.price)}
+                        </div>
+                        {product.originalPrice && (
+                          <div className="text-[11px] text-slate-400 line-through">
+                            {formatRupiah(product.originalPrice)}
+                          </div>
                         )}
                       </div>
                     </div>
 
-                    <div className="space-y-1.5">
-                      <h3 className="text-lg font-bold leading-snug text-slate-900 dark:text-foreground">
-                        {product.title}
-                      </h3>
-                      <p className="inline-flex items-center gap-1.5 text-xs text-muted-foreground">
-                        <Calendar className="size-3.5 text-[#5B6CFF]" />
+                    {/* Meta Row */}
+                    <div className="mt-3 flex flex-wrap items-center gap-3 text-[11px] text-slate-500 dark:text-muted-foreground">
+                      <span className="inline-flex items-center gap-1">
+                        <Layers className="size-3.5 text-slate-400" />
+                        {product.category}
+                      </span>
+                      <span className="inline-flex items-center gap-1">
+                        <Calendar className="size-3.5 text-slate-400" />
                         {product.schedule}
-                      </p>
-                    </div>
-
-                    <ul className="space-y-2 text-xs sm:text-sm text-muted-foreground">
-                      {product.highlights.map((highlight) => (
-                        <li key={highlight} className="flex items-start gap-2">
-                          <CheckCircle2 className="mt-0.5 size-4 shrink-0 text-[#5B6CFF]" />
-                          <span>{highlight}</span>
-                        </li>
-                      ))}
-                    </ul>
-                  </div>
-
-                  <div className="mt-6 space-y-4 border-t border-slate-100 dark:border-border pt-4">
-                    <div className="flex items-baseline justify-between gap-2">
-                      <div>
-                        <p className="text-[11px] uppercase tracking-wider text-muted-foreground">
-                          {product.originalPrice ? "Harga Early Bird" : "Harga"}
-                        </p>
-                        <div className="flex items-baseline gap-2 tabular-nums">
-                          <span className="text-xl font-extrabold text-slate-900 dark:text-foreground">
-                            {formatRupiah(product.price)}
-                          </span>
-                          {product.originalPrice && (
-                            <span className="text-xs text-muted-foreground line-through">
-                              {formatRupiah(product.originalPrice)}
-                            </span>
-                          )}
-                        </div>
-                      </div>
-                      <span className="text-[11px] font-medium text-muted-foreground">
-                        via {product.platform === "loket" ? "Loket.com" : "Lynk.id"}
                       </span>
                     </div>
+                  </div>
 
-                    <div className="flex items-center gap-2">
-                      <Button
-                        type="button"
-                        variant="outline"
-                        size="sm"
-                        onClick={() => setSelectedProduct(product)}
-                        className="h-9 rounded-full px-4 text-xs font-semibold"
-                      >
-                        Detail
-                      </Button>
-                      <a
-                        href={product.checkoutUrl}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="flex-1"
-                      >
-                        <Button
-                          size="sm"
-                          className="h-9 w-full rounded-full bg-[#5B6CFF] hover:bg-[#4657EB] text-white text-xs font-semibold gap-1.5"
-                        >
-                          <span>{product.ctaLabel}</span>
-                          <ExternalLink className="size-3.5" />
-                        </Button>
-                      </a>
-                    </div>
+                  {/* Full-width Outlined Action Button */}
+                  <div className="mt-4">
+                    <Button
+                      type="button"
+                      variant="outline"
+                      onClick={() => setSelectedProduct(product)}
+                      className="h-9 w-full rounded-lg border-[#2563EB]/35 text-xs font-semibold text-[#2563EB] hover:bg-[#2563EB] hover:text-white dark:border-[#60A5FA]/40 dark:text-[#60A5FA] dark:hover:bg-[#2563EB] dark:hover:text-white transition-colors"
+                    >
+                      Lihat Produk
+                    </Button>
                   </div>
                 </article>
               );
@@ -248,6 +218,7 @@ export function LandingDigitalProducts({
         )}
       </div>
 
+      {/* Modal Detail & Checkout */}
       <Dialog
         open={Boolean(selectedProduct)}
         onOpenChange={(open) => {
@@ -259,11 +230,12 @@ export function LandingDigitalProducts({
             <>
               <DialogHeader>
                 <div className="flex flex-wrap items-center gap-2 pb-1">
-                  <span className="rounded-full bg-[#EBEFFE] dark:bg-primary/15 px-2.5 py-0.5 text-[11px] font-semibold text-[#5B6CFF]">
+                  <span className="inline-flex items-center gap-1 rounded-md bg-[#F0F6FF] dark:bg-primary/15 px-2.5 py-0.5 text-[11px] font-semibold text-[#2563EB] dark:text-[#60A5FA]">
+                    <BookOpen className="size-3" />
                     {selectedProduct.category}
                   </span>
                   {selectedProduct.badge && (
-                    <span className="rounded-full bg-[#FF6B4A]/10 px-2.5 py-0.5 text-[11px] font-semibold text-[#FF6B4A]">
+                    <span className="rounded-md bg-slate-100 dark:bg-muted px-2.5 py-0.5 text-[11px] font-semibold text-slate-700 dark:text-foreground">
                       {selectedProduct.badge}
                     </span>
                   )}
@@ -281,7 +253,7 @@ export function LandingDigitalProducts({
                   <div>
                     <p className="text-xs text-muted-foreground">{selectedProduct.schedule}</p>
                     <div className="flex items-baseline gap-2 tabular-nums mt-0.5">
-                      <span className="text-lg font-extrabold text-slate-900 dark:text-foreground">
+                      <span className="text-lg font-extrabold text-[#2563EB] dark:text-[#60A5FA]">
                         {formatRupiah(selectedProduct.price)}
                       </span>
                       {selectedProduct.originalPrice && (
@@ -292,23 +264,25 @@ export function LandingDigitalProducts({
                     </div>
                   </div>
                   <span className="text-xs font-medium text-muted-foreground">
-                    Checkout {selectedProduct.platform === "loket" ? "Loket.com" : "Lynk.id"}
+                    via {selectedProduct.platform === "loket" ? "Loket.com" : "Lynk.id"}
                   </span>
                 </div>
 
-                <div className="space-y-2">
-                  <p className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">
-                    Yang Kamu Dapatkan
-                  </p>
-                  <ul className="space-y-2 text-sm text-foreground">
-                    {selectedProduct.highlights.map((item) => (
-                      <li key={item} className="flex items-start gap-2">
-                        <CheckCircle2 className="mt-0.5 size-4 shrink-0 text-[#5B6CFF]" />
-                        <span>{item}</span>
-                      </li>
-                    ))}
-                  </ul>
-                </div>
+                {selectedProduct.highlights.length > 0 && (
+                  <div className="space-y-2">
+                    <p className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">
+                      Yang Kamu Dapatkan
+                    </p>
+                    <ul className="space-y-2 text-sm text-foreground">
+                      {selectedProduct.highlights.map((item) => (
+                        <li key={item} className="flex items-start gap-2">
+                          <CheckCircle2 className="mt-0.5 size-4 shrink-0 text-[#2563EB] dark:text-[#60A5FA]" />
+                          <span>{item}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                )}
 
                 <div className="flex flex-col sm:flex-row gap-2 pt-2">
                   <a
@@ -317,7 +291,7 @@ export function LandingDigitalProducts({
                     rel="noopener noreferrer"
                     className="flex-1"
                   >
-                    <Button className="w-full rounded-full bg-[#5B6CFF] hover:bg-[#4657EB] text-white gap-1.5">
+                    <Button className="w-full rounded-lg bg-[#2563EB] hover:bg-[#1D4ED8] text-white gap-1.5">
                       <span>{selectedProduct.ctaLabel}</span>
                       <ExternalLink className="size-4" />
                     </Button>
@@ -327,7 +301,7 @@ export function LandingDigitalProducts({
                     target="_blank"
                     rel="noopener noreferrer"
                   >
-                    <Button variant="outline" className="w-full sm:w-auto rounded-full gap-1.5">
+                    <Button variant="outline" className="w-full sm:w-auto rounded-lg gap-1.5">
                       <MessageCircle className="size-4 text-emerald-600" />
                       <span>Tanya Admin WA</span>
                     </Button>

@@ -26,6 +26,7 @@ export const auth = betterAuth({
   trustedOrigins: [
     "https://scholarify.id",
     "https://www.scholarify.id",
+    "https://scholarify.vercel.app",
     "https://scholarify-zayeenjavas313s-projects.vercel.app",
     "http://localhost:3000",
   ],

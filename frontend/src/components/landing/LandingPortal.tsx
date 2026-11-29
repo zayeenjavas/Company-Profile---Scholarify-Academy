@@ -3,7 +3,12 @@
 import { useEffect, useState } from "react";
 import { apiRequest } from "@/src/api/client";
 import type { TryoutPackageDto, UserDto } from "@/src/api/contracts";
-import type { SanityMentor, SanityNews, SanityTestimonial } from "@/src/api/sanity";
+import type {
+  SanityDigitalProduct,
+  SanityMentor,
+  SanityNews,
+  SanityTestimonial,
+} from "@/src/api/sanity";
 import { mapPackageDto, mapUserDto } from "@/src/api/mappers";
 import type { TryoutPackage, UserProfile } from "@/src/types/domain";
 import { LandingNavbar } from "@/src/components/landing/LandingNavbar";
@@ -22,6 +27,7 @@ interface LandingPortalProps {
     mentors: SanityMentor[];
     testimonials: SanityTestimonial[];
     news: SanityNews[];
+    products?: SanityDigitalProduct[];
   };
 }
 
@@ -67,7 +73,10 @@ export function LandingPortal({ cmsData }: LandingPortalProps) {
           isSubscribed={isSubscribed}
           searchQuery={searchQuery}
         />
-        <LandingDigitalProducts searchQuery={searchQuery} />
+        <LandingDigitalProducts
+          products={cmsData.products}
+          searchQuery={searchQuery}
+        />
         <LandingMentors mentors={cmsData.mentors} />
         <LandingTestimonialsAndNews
           isSubscribed={isSubscribed}

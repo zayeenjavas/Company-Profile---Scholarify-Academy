@@ -1,4 +1,5 @@
 import blogspotRaw from "@/src/data/blogspot-news.json";
+import digitalProductsRaw from "@/src/data/digital-products.json";
 
 export interface SanityMentor {
   _id: string;
@@ -47,6 +48,27 @@ export interface SanityNews {
   gambarUrl?: string;
 }
 
+export interface SanityDigitalProduct {
+  _id?: string;
+  id: string;
+  slug: string;
+  title: string;
+  category: string;
+  group: "modul" | "kelas";
+  price: number;
+  originalPrice?: number;
+  badge?: string;
+  schedule: string;
+  platform: "lynk" | "loket";
+  checkoutUrl: string;
+  ctaLabel: string;
+  whatsappNumber: string;
+  description: string;
+  highlights: string[];
+  isActive?: boolean;
+  urutan?: number;
+}
+
 const SANITY_PROJECT_ID = "gbwew0c6";
 const SANITY_DATASET = "production";
 const SANITY_API_VERSION = "2024-01-01";
@@ -79,10 +101,60 @@ function getBlogspotNews(): SanityNews[] {
   );
 }
 
+export function getDefaultDigitalProducts(): SanityDigitalProduct[] {
+  return (digitalProductsRaw as SanityDigitalProduct[]).map((p, idx) => ({
+    ...p,
+    isActive: p.isActive ?? true,
+    urutan: p.urutan ?? idx + 1,
+  }));
+}
+
+function normalizeSanityProduct(
+  raw: Partial<SanityDigitalProduct> & { _id?: string },
+  index: number
+): SanityDigitalProduct {
+  return {
+    _id: raw._id,
+    id: raw.id || raw._id || `product-${index + 1}`,
+    slug: raw.slug || raw._id || `product-${index + 1}`,
+    title: raw.title || "Produk Scholarify",
+    category: raw.category || "Modul",
+    group: raw.group === "kelas" ? "kelas" : "modul",
+    price: Number(raw.price) || 0,
+    originalPrice: raw.originalPrice ? Number(raw.originalPrice) : undefined,
+    badge: raw.badge || undefined,
+    schedule: raw.schedule || "Akses Digital",
+    platform: raw.platform === "loket" ? "loket" : "lynk",
+    checkoutUrl: raw.checkoutUrl || "https://lynk.id/scholarify",
+    ctaLabel: raw.ctaLabel || "Beli Sekarang",
+    whatsappNumber: raw.whatsappNumber || "6289630032111",
+    description: raw.description || "",
+    highlights: Array.isArray(raw.highlights) ? raw.highlights : [],
+    isActive: raw.isActive ?? true,
+    urutan: raw.urutan ?? index + 1,
+  };
+}
+
+export async function fetchDigitalProducts(): Promise<SanityDigitalProduct[]> {
+  const fallback = getDefaultDigitalProducts();
+  try {
+    const items = await fetchGroq<Partial<SanityDigitalProduct> & { _id: string }>(
+      `*[_type == "digitalProduct"] | order(urutan asc, _createdAt asc){_id, slug, title, category, group, price, originalPrice, badge, schedule, platform, checkoutUrl, ctaLabel, whatsappNumber, description, highlights, isActive, urutan}`
+    );
+    if (items.length === 0) return fallback;
+    return items
+      .map(normalizeSanityProduct)
+      .filter((item) => item.isActive !== false);
+  } catch {
+    return fallback;
+  }
+}
+
 export async function fetchLandingCmsData(): Promise<{
   mentors: SanityMentor[];
   testimonials: SanityTestimonial[];
   news: SanityNews[];
+  products: SanityDigitalProduct[];
 }> {
   const fallbackMentors: SanityMentor[] = [
     { _id: "m1", nama: "Tim Akademik PU & PM", jabatan: "Lead Mentor Penalaran", kampus: "ITB", kategori: "tim-inti" },
@@ -110,9 +182,10 @@ export async function fetchLandingCmsData(): Promise<{
 
   const blogspotItems = getBlogspotNews();
   const fallbackNews: SanityNews[] = blogspotItems;
+  const fallbackProducts = getDefaultDigitalProducts();
 
   try {
-    const [mentors, testimonials, news] = await Promise.all([
+    const [mentors, testimonials, news, products] = await Promise.all([
       fetchGroq<SanityMentor>(
         `*[_type == "mentor"] | order(urutan asc){_id, nama, jabatan, kampus, kategori, urutan, "fotoUrl": foto.asset->url, "logoKampusUrl": logoKampus.asset->url}`
       ),
@@ -122,6 +195,7 @@ export async function fetchLandingCmsData(): Promise<{
       fetchGroq<SanityNews>(
         `*[_type == "news"] | order(tanggal desc)[0...6]{_id, judul, ringkasan, isiLengkap, tanggal, urutan, "gambarUrl": gambar.asset->url}`
       ),
+      fetchDigitalProducts(),
     ]);
 
     const existingTitles = new Set(news.map((n) => n.judul.toLowerCase()));
@@ -134,12 +208,14 @@ export async function fetchLandingCmsData(): Promise<{
       mentors: mentors.length > 0 ? mentors : fallbackMentors,
       testimonials: testimonials.length > 0 ? testimonials : fallbackTestimonials,
       news: mergedNews.length > 0 ? mergedNews : fallbackNews,
+      products: products.length > 0 ? products : fallbackProducts,
     };
   } catch {
     return {
       mentors: fallbackMentors,
       testimonials: fallbackTestimonials,
       news: fallbackNews,
+      products: fallbackProducts,
     };
   }
 }

@@ -6,6 +6,7 @@ import { apiRequest } from "@/src/api/client";
 import type { SubtestDto } from "@/src/api/contracts";
 import { mapSubtestDto } from "@/src/api/mappers";
 import type { SubtestInfo } from "@/src/types/domain";
+import { fetchDigitalProducts, type SanityDigitalProduct } from "@/src/api/sanity";
 import { LandingPrograms } from "@/src/components/landing/LandingPrograms";
 import { LandingDigitalProducts } from "@/src/components/landing/LandingDigitalProducts";
 import {
@@ -57,10 +58,14 @@ const PROGRAM_DETAILS = [
 
 export default function ProgramPage() {
   const [subtests, setSubtests] = useState<SubtestInfo[]>([]);
+  const [products, setProducts] = useState<SanityDigitalProduct[]>([]);
 
   useEffect(() => {
     apiRequest<{ subtests: SubtestDto[] }>("/subtests")
       .then((res) => setSubtests(res.subtests.map(mapSubtestDto)))
+      .catch(() => {});
+    fetchDigitalProducts()
+      .then(setProducts)
       .catch(() => {});
   }, []);
 
@@ -77,7 +82,7 @@ export default function ProgramPage() {
 
       <LandingPrograms />
 
-      <LandingDigitalProducts />
+      <LandingDigitalProducts products={products} />
 
       {/* Detail 4 Program */}
       <section className="bg-background py-14 sm:py-16">

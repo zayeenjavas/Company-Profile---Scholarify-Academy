@@ -66,18 +66,22 @@ function buildWhatsappUrl(product: DigitalProduct): string {
 }
 
 export function LandingDigitalProducts({
+  products,
   searchQuery = "",
   sectionId = "modul-ebook",
 }: {
+  products?: DigitalProduct[];
   searchQuery?: string;
   sectionId?: string;
 }) {
   const [activeGroup, setActiveGroup] = useState<"all" | "modul" | "kelas">("all");
   const [selectedProduct, setSelectedProduct] = useState<DigitalProduct | null>(null);
 
+  const sourceProducts = products && products.length > 0 ? products : DIGITAL_PRODUCTS;
+
   const filteredProducts = useMemo(() => {
     const query = searchQuery.trim().toLowerCase();
-    return DIGITAL_PRODUCTS.filter((item) => {
+    return sourceProducts.filter((item) => {
       if (activeGroup !== "all" && item.group !== activeGroup) return false;
       if (!query) return true;
       return (
@@ -86,7 +90,7 @@ export function LandingDigitalProducts({
         item.description.toLowerCase().includes(query)
       );
     });
-  }, [activeGroup, searchQuery]);
+  }, [activeGroup, searchQuery, sourceProducts]);
 
   return (
     <section id={sectionId} className="bg-background py-16 sm:py-20">
